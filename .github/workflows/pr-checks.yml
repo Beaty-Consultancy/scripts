@@ -1,0 +1,15 @@
+# Replaces SonarQube. Comments on the pull request, only on lines it added; goes red
+# only for a HIGH/CRITICAL OpenTofu misconfiguration or a committed secret.
+# The checks themselves live in Beaty-Consultancy/terraform-library.
+name: PR checks
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  pr-checks:
+    uses: Beaty-Consultancy/terraform-library/.github/workflows/pr-checks.yml@main
